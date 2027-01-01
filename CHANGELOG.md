@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.3.0]
+
+- Delegation is opt-in through user settings. Existing users must configure roles after upgrading. No model or research backend is assumed.
+- Added `/engineering` to inspect local role availability. Missing or restricted roles fall back to the selected model.
+- Researcher can use existing web tools instead of the Antigravity CLI. The configured CLI model stays fixed across research depths.
+
 ## [1.2.0]
 
 - Added Researcher for cited public research using Gemini Neon via the optional Antigravity CLI (`agy`). Resolve its helper beside the installed skill, including in custom profiles.

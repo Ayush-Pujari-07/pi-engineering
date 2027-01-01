@@ -25,8 +25,9 @@ Use these defaults across projects. Follow applicable repository and directory i
 
 - The user's selected model stays in charge. Honor “primary only” or “do it yourself” by skipping delegation. Never change the parent model or its thinking level.
 - Prefer reliable local tools (search, formatters, generators) before model calls. Delegate only when expected savings justify setup and review. Read the relevant skill; run one child at a time.
-- When external research is allowed, use Researcher (Gemini Neon via `agy`) for substantial public questions only. Sanitize inputs and verify important citations independently.
-- Only with user approval for this project's source via DeepSeek on Vercel AI Gateway, use Scout for broad exploration or Worker for substantial routine drafts following a clear pattern. If uncertain, work directly. Never bypass required project protections.
+- Use only roles listed in the current pi_engineering_routes section. If absent, unavailable or disallowed, work directly. Never infer consent from configuration, switch providers on failure or bypass required protections.
+- Use Researcher for substantial public questions when external research is permitted. Sanitize inputs and verify important citations independently.
+- Require user approval for this project's source and the configured destination before using Scout for broad exploration or Worker for routine drafts.
 - Keep trivial work, new design, sensitive logic and ambiguous decisions in the primary session. Establish a reference when needed. Review actual changes and verify independently before accepting work.
 
 ## Boundaries

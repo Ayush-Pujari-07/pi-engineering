@@ -20,8 +20,17 @@ for (const [role, thinking, tools] of [
   ["worker", "high", "read,grep,find,ls,edit,write"],
 ]) {
   test(role + " uses the intended model, thinking and only approved tools", () => {
-    const result = spawnSync("bash", ["-c", 'pi() { printf "%s\\n" "$@"; }\n' + example(role)],
-      { encoding: "utf8", env: { PATH: "/usr/bin:/bin" } });
+    const cmd = example(role).replace("set --", "set -- --provider demo --model org/test --thinking " + thinking);
+    const stub = `pi() {
+      if [ "$1" = --offline ]; then echo "demo $candidate"; return; fi
+      printf "%s\\n" "$@"
+    }\n`;
+    const run = candidate => spawnSync("bash", ["-c", stub + cmd],
+      { encoding: "utf8", env: { PATH: "/usr/bin:/bin", candidate } });
+    const missing = run("org/test-near-match");
+    assert.equal(missing.status, 2);
+    assert.equal(missing.stdout, "");
+    const result = run("org/test");
     assert.equal(result.status, 0, result.stderr);
     const args = result.stdout.trim().split("\n");
     const prompt = args.pop();
@@ -29,7 +38,7 @@ for (const [role, thinking, tools] of [
     assert.deepEqual(args, [
       "--print", "--no-session", "--no-extensions", "--no-mcp", "--no-skills",
       "--no-prompt-templates", "--no-context-files", "--tools", tools,
-      "--provider", "vercel-ai-gateway", "--model", "deepseek/deepseek-v4.1-flash-1214",
+      "--provider", "demo", "--model", "org/test",
       "--thinking", thinking, "--system-prompt",
     ]);
   });
@@ -41,23 +50,24 @@ test("Researcher works from a relocated skill with no profile links or network",
   writeFileSync(join(dir, "research.sh"), readFileSync(new URL("researcher/research.sh", skills)));
   writeFileSync(join(dir, "agy"), '#!/bin/sh\nprintf "%s\\n" "$@"\n', { mode: 0o700 });
   const options = { cwd: dir, encoding: "utf8", env: { HOME: dir, PATH: dir + ":/usr/bin:/bin" } };
-  const run = spawnSync("bash", ["-c", example("researcher")], options);
+  const run = spawnSync("bash", ["-c", example("researcher").replace(" MODEL", " test-neon")], options);
   assert.equal(run.status, 0, run.stderr);
-  assert.match(run.stdout, /gemini-4-neon-high/);
+  assert.match(run.stdout, /test-neon/);
   assert.match(run.stdout, /--sandbox/);
   assert.match(run.stdout, /Public question: \S/);
 
-  for (const [mode, level] of [["quick", "medium"], ["deep", "xhigh"]]) {
-    const result = spawnSync("bash", ["./research.sh", mode], { ...options, input: "test" });
+  for (const [mode, limit] of [["quick", "90s"], ["deep", "300s"]]) {
+    const result = spawnSync("bash", ["./research.sh", mode, "custom-model"], { ...options, input: "test" });
     assert.equal(result.status, 0, result.stderr);
-    assert.ok(result.stdout.includes("gemini-4-neon-" + level));
+    assert.ok(result.stdout.includes("custom-model"));
+    assert.ok(result.stdout.includes(limit));
   }
 
   for (const [mode, input, error] of [
     ["unknown", "test", /Expected quick/],
     ["standard", "  \n", /Missing public question/],
   ]) {
-    const bad = spawnSync("bash", ["./research.sh", mode], { ...options, input });
+    const bad = spawnSync("bash", ["./research.sh", mode, "custom-model"], { ...options, input });
     assert.equal(bad.status, 2);
     assert.match(bad.stderr, error);
   }

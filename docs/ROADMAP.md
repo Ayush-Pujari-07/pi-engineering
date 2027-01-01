@@ -5,8 +5,8 @@ adding unnecessary context, dependencies or approval steps.
 
 ## Current state
 
-V1.2: eight skills, five prompts and a small injection hook. Researcher
-now resolves its helper from the installed skill directory. See the
+V1.3: eight skills, five prompts and the `/engineering` status command.
+[Role settings](CONFIGURATION.md) are opt-in. No external backend is assumed. See the
 [README](../README.md) for setup and [changelog](../CHANGELOG.md) for history.
 Hold off on additional roles until the next evaluation.
 

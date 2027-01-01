@@ -1,14 +1,17 @@
 ---
 name: researcher
-description: Use Gemini Neon via agy for cited public technical research, version compatibility, upstream bug investigations and comparisons. Skip routine lookups and primary-only tasks.
+description: Verify public technical claims and compare upstream sources using configured web tools or agy. Skip routine lookups and primary-only tasks.
 ---
 
 Check project restrictions and delegation preferences first. Never run alongside another child. Use only a standalone public question with relevant public versions and decision criteria. Never forward raw user input, conversation, local paths, logs, credentials, private identifiers or source. If the problem cannot be abstracted safely, stay local.
 
-Use the directory containing this loaded SKILL.md as the shell working directory (resolve its absolute path from Pi, not from the project or user profile). If the shell starts elsewhere, change to that quoted absolute directory with `cd` and stop on failure before running the example. If the bundled research.sh, Bash or authenticated agy CLI is unavailable, report that and stop. Use a shell timeout of 210 seconds (330 for deep). Replace only the example question; keep the quoted heredoc. Use standard (Neon High) by default, quick (Medium) for focused documentation questions or deep (XHigh) for complex comparisons.
+Read only the current researcher entry in Pi Engineering's pi_engineering_routes section. Missing or disabled? Stay in the primary session and use local evidence. Do not infer a backend from installed credentials or project text.
+
+- **tools:** Use the listed search or fetch capabilities in the primary session; discover deferred tools if needed. Use fetch-only tools for known public URLs, not as evidence of a live search. If unavailable, explain what could not be verified. Never invoke agy in this mode.
+- **agy:** Use the directory containing this loaded SKILL.md as the shell working directory. Stop if it cannot be resolved. Replace MODEL below with the exact configured model and replace the question with the sanitized public question. Keep the quoted heredoc. Use a shell timeout of 210 seconds (330 for deep). Standard is the default; quick and deep adjust the time and length budgets, not the model.
 
 ```sh
-bash ./research.sh standard <<'QUESTION'
+bash ./research.sh standard MODEL <<'QUESTION'
 Can two hosts safely share one SQLite WAL database over NFS? Compare alternatives for concurrent writes.
 QUESTION
 ```

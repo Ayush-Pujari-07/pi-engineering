@@ -24,11 +24,11 @@ from local experiments. The roadmap records priorities, not authorization.
 | Resource discovery or version | package.json | Keep the manifest and README in sync. |
 | A convention for just one project | That project's docs | Never promote project details into global instructions. |
 
-The original machine links AGENTS.md, prompts/ and skills/ into Pi. Editing
-them affects that machine after reload. Those links **do not load engineering.js**.
-A package install loads the extension, which adds the bundled preferences
-before a run unless the same text is already present. Don't install both
-ways in one profile. Keep maintenance notes here, not in the injected file.
+Use `pi install /absolute/path/to/checkout` for local development. Do not
+also link individual resources or install the Git source in the same profile.
+The extension loads preferences and computes routes for each run. After
+editing settings or resources use `/reload`, then inspect `/engineering`.
+Keep maintenance notes here, not in the injected file.
 
 ## Validate a change
 
@@ -55,7 +55,7 @@ ways in one profile. Keep maintenance notes here, not in the injected file.
 )
 ```
 
-Compare the returned commands with README.md. Each prompt and skill should
+Check for the engineering command. Each prompt and skill in README.md should
 appear once. No model request is needed; a fresh profile may warn about
 missing credentials. Discovery alone does not prove the hook ran.
 4. Inspect the final diff and new files. Never include session transcripts,

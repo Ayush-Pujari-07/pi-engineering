@@ -37,22 +37,20 @@ model; they are not a sandbox or a permission gate.
 
 ## Optional delegation
 
-Your selected model stays in charge. After `/reload`, tell Pi:
-“I approve DeepSeek via Vercel AI Gateway for this project's source this session.”
-This approval covers Scout and Worker. Researcher is for public questions
-only, where external research is allowed. Say **primary only** to skip all three.
+**No configuration required.** By default the selected model works directly.
+Use `/engineering` for a read-only check of local capabilities and routes.
+To opt in, follow [configuration](docs/CONFIGURATION.md) and run `/reload`.
+Upgrading from 1.2? The old fixed destinations are no longer defaults.
 
-| Skill | Model and thinking | Job |
+| Skill | Optional configuration | Job |
 | --- | --- | --- |
-| `/skill:scout` | DeepSeek V4.1 Flash · low | Trace a flow across files, read-only |
-| `/skill:worker` | DeepSeek V4.1 Flash · high | Draft routine changes in a temporary copy |
-| `/skill:researcher` | Gemini Neon · high by default | Research public questions with citations |
+| `/skill:scout` | A Pi model | Trace a flow across files, read-only |
+| `/skill:worker` | A Pi model | Draft routine changes in a temporary copy |
+| `/skill:researcher` | Existing web tools or an authenticated `agy` CLI | Verify public claims |
 
-Scout and Worker need Pi configured for DeepSeek V4.1 Flash through Vercel AI
-Gateway. Researcher needs Bash and the authenticated Antigravity CLI (`agy`)
-with Gemini Neon access. These services can incur separate charges. The
-selected model stays in charge and verifies results.
-See [delegation](docs/DELEGATION.md) for examples, limitations and costs.
+Configuration is not consent to share code. Approve the project and destination
+before using Scout or Worker. Say **primary only** to skip delegation. The
+primary verifies results. See [delegation](docs/DELEGATION.md) for risks and costs.
 
 See the [changelog](CHANGELOG.md) for release notes.
 
@@ -72,6 +70,6 @@ pi remove git:github.com/Ayush-Pujari-07/pi-engineering
 These are separate actions: the first updates managed packages, the second
 uninstalls this one. For development, use `pi install /absolute/path/to/checkout`
 instead of the Git install. Use only one installation method per profile.
-If you already link the instructions, prompts and skills directly, keep those
-links or switch to the package, not both. Make shared edits in the source
+Direct Markdown links alone do not load the routing extension. Replace only
+links you own with the local package install; avoid duplicate resources. Make shared edits in the source
 repository, not Pi's managed Git cache.

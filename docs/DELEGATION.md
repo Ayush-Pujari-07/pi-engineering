@@ -45,7 +45,8 @@ skills check the exact provider and model in the restricted child CLI before
 running `pi --print` with the configured flags. Each call sends the assignment and
 source read by the child, not the parent transcript. Local session saving,
 extensions (including their protections), MCP, skills, prompt templates
-and context files are disabled. The primary must pass relevant constraints.
+and context files are disabled. Both child commands ignore trust-gated
+project settings (`--no-approve`); user profile settings still apply. The primary must pass relevant constraints.
 Children have no shell tool. Scout has read tools; Worker adds edit and write.
 
 Only use trusted, non-sensitive files. A scratch directory reduces accidental

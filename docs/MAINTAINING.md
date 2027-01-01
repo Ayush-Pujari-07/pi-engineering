@@ -42,22 +42,11 @@ Keep maintenance notes here, not in the injected file.
    a fresh agent directory. Starting inside the checkout can mask missing
    injection because Pi also discovers the repository's AGENTS.md.
 
-```sh
-# From the source checkout, in a POSIX shell
-(
-  set -e
-  source_dir="$PWD"
-  scratch="$(mktemp -d)"
-  cd "$scratch"
-  export PI_CODING_AGENT_DIR="$scratch/agent"
-  pi install "$source_dir"
-  printf '%s\n' '{"type":"get_commands"}' | pi --offline --no-session --mode rpc
-)
-```
-
-Check for the engineering command. Each prompt and skill in README.md should
-appear once. No model request is needed; a fresh profile may warn about
-missing credentials. Discovery alone does not prove the hook ran.
+   Run `node scripts/smoke.mjs` from the checkout with Pi on PATH.
+   It creates and cleans up a temporary profile, installs this local package,
+   checks all 14 command names and the default status via offline RPC,
+   then removes the package. A missing-model warning is expected. This
+   checks the status handler, not a live inference or the prompt hook.
 4. Inspect the final diff and new files. Never include session transcripts,
    credentials, or private project details in examples. Record significant
    evidence and the decision in [ROADMAP.md](ROADMAP.md).
@@ -66,7 +55,7 @@ missing credentials. Discovery alone does not prove the hook ran.
 
 Commit and push only when authorized. For a release, update the package
 version and add a matching heading in [CHANGELOG.md](../CHANGELOG.md). On a second machine run
-`pi update --extensions` (updates managed packages), reload, and check the
+`pi update git:github.com/Ayush-Pujari-07/pi-engineering` (Git install), reload, and check the
 changed workflow. For a regression, revert the offending commit in the
 source checkout, verify again and share the fix after approval. Don't patch
 the managed cache or reset unrelated work.

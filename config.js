@@ -37,8 +37,8 @@ const enabled = config => config && typeof config === "object" && !Array.isArray
 export function webTools(active, tools, names) {
   const available = new Set(active);
   for (const { name, exposure } of tools) {
-    if (exposure === "deferred" && available.has("tool_search")) available.add(name);
-    if (exposure === "codemode" && available.has("codemode")) available.add(name);
+    if (exposure === "deferred" && active.includes("tool_search")) available.add(name);
+    if ((exposure === "codemode" || exposure === "deferred") && active.includes("codemode")) available.add(name);
   }
   if (names !== undefined) {
     if (!Array.isArray(names)) return [];

@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.3.1]
+
+- Added `/engineering help` and first-login guidance. Status remains local.
+- Respect per-run tool selection and recognize deferred web tools via codemode.
+- Scout and Worker stop on failed model listings and ignore trust-gated project configuration in child processes.
+
 ## [1.3.0]
 
 - Delegation is opt-in through user settings. Existing users must configure roles after upgrading. No model or research backend is assumed.

@@ -57,6 +57,7 @@ test("tools backend only offers reachable web tools, with no shell required", ()
   direct(resolve(custom, { effective: config, active: ["my_search", "web_fetch"] }));
   const tools = [{ name: "web_search", exposure: "deferred" }, { name: "google_search", exposure: "hidden" }];
   direct(resolve(config, { active: ["read"], tools }));
+  assert.equal(resolve(config, { active: ["codemode"], tools }).researcher.route, "tools: web_search");
   assert.equal(resolve(config, { active: ["tool_search", "web_fetch"], tools }).researcher.route,
     "tools: web_fetch, web_search");
   assert.equal(resolve(config, { active: ["web_search"] }).researcher.route, "tools: web_search");

@@ -42,17 +42,25 @@ test("settings from a custom profile reach the prompt and honor project restrict
   process.env.PI_CODING_AGENT_DIR = dir;
   const settings = { piEngineering: { delegation: { researcher: { backend: "tools" } } } };
   writeFileSync(join(dir, "settings.json"), JSON.stringify(settings));
-  let start;
+  let start, command;
   engineering({
-    registerCommand() {},
+    registerCommand(_name, options) { command = options; },
     on(_name, handler) { start = handler; },
     getSettings: () => settings,
     getActiveTools: () => ["web_search"],
     getAllTools: () => [],
   });
   const sections = {};
-  const runTurn = () => start({ systemPrompt: preferences, systemPromptOptions: { sections } },
-    { modelRegistry: { getAvailable: () => [] } });
+  const ctx = { hasUI: true, thinkingLevel: "low", ui: { notify(message) { ctx.message = message; } } };
+  command.handler("", { hasUI: false });
+  command.handler("", ctx);
+  assert.match(ctx.message, /\/login/);
+  assert.match(ctx.message, /researcher: tools: web_search/);
+  command.handler("help", ctx);
+  assert.match(ctx.message, /\/plan/);
+  const runTurn = () => start({ systemPrompt: preferences, systemPromptOptions: { sections } }, ctx);
+  start({ systemPrompt: preferences, systemPromptOptions: { sections, selectedTools: [] } }, ctx);
+  assert.match(sections.pi_engineering_routes, /Primary only/);
   runTurn();
   assert.match(sections.pi_engineering_routes, /researcher: tools: web_search/);
   settings.piEngineering.delegation.researcher.enabled = false;

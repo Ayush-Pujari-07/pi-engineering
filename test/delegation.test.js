@@ -22,21 +22,24 @@ for (const [role, thinking, tools] of [
   test(role + " uses the intended model, thinking and only approved tools", () => {
     const cmd = example(role).replace("set --", "set -- --provider demo --model org/test --thinking " + thinking);
     const stub = `pi() {
-      if [ "$1" = --offline ]; then echo "demo $candidate"; return; fi
+      if [ "$1" = --offline ]; then echo "demo $candidate"; return "$status_code"; fi
       printf "%s\\n" "$@"
     }\n`;
-    const run = candidate => spawnSync("bash", ["-c", stub + cmd],
-      { encoding: "utf8", env: { PATH: "/usr/bin:/bin", candidate } });
+    const run = (candidate, status_code = "0") => spawnSync("bash", ["-c", stub + cmd],
+      { encoding: "utf8", env: { PATH: "/usr/bin:/bin", candidate, status_code } });
     const missing = run("org/test-near-match");
     assert.equal(missing.status, 2);
     assert.equal(missing.stdout, "");
+    const failed = run("org/test", "1");
+    assert.equal(failed.status, 2, "a failed listing must not launch a child");
+    assert.equal(failed.stdout, "");
     const result = run("org/test");
     assert.equal(result.status, 0, result.stderr);
     const args = result.stdout.trim().split("\n");
     const prompt = args.pop();
     assert.ok(prompt?.trim(), "missing system prompt");
     assert.deepEqual(args, [
-      "--print", "--no-session", "--no-extensions", "--no-mcp", "--no-skills",
+      "--print", "--no-approve", "--no-session", "--no-extensions", "--no-mcp", "--no-skills",
       "--no-prompt-templates", "--no-context-files", "--tools", tools,
       "--provider", "demo", "--model", "org/test",
       "--thinking", thinking, "--system-prompt",

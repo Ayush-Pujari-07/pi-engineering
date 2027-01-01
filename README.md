@@ -1,24 +1,40 @@
 # Pi Engineering
 
-A personal Pi package with eight skills, five commands and engineering defaults.
-Tested with Pi 1.12.0. No build or extra npm dependencies. Delegation is optional.
+Pi Engineering adds five workflow shortcuts, eight skills and a local
+status command to [Pi](https://pi.dev). Your selected model can plan,
+review and verify work without any extra provider, helper CLI or build step.
 
-## Install on another machine
+## First run on a new computer
 
-With Pi and Git installed, run the following command. No GitHub login is required.
+1. **In a terminal**, check `git --version` and `pi --version`. Install
+   [Git](https://git-scm.com/downloads) if missing. For Pi, follow the
+   [quickstart](https://pi.dev/docs/quickstart) or, with Node.js 22.19+
+   and npm, run `npm install -g --ignore-scripts @earendil-works/pi-coding-agent`.
+   Tested with Pi 1.12.0.
+2. Review the source before installing: extensions run with your account's
+   permissions. From a project you trust, run these **terminal commands**:
 
-```sh
-pi install git:github.com/Ayush-Pujari-07/pi-engineering
-```
+   ```sh
+   pi install git:github.com/Ayush-Pujari-07/pi-engineering
+   pi list
+   pi
+   ```
 
-Start Pi or run `/reload` in an existing session. Check `pi list` for the
-package. To try it for one run instead of installing:
+3. **Inside Pi**, enter `/reload` if Pi was already open, then
+   `/engineering`. Look for the package version and three role lines.
+   **Primary only (not configured) is success**, not an error. This check
+   does not call a model. Use `/engineering help` for a quick reminder.
+4. If needed, sign in with `/login` and choose a model with `/model`.
+   Try `/plan Explain how to run this project's tests`. Expect a plan,
+   not file edits. Unlike status, workflow prompts use your model and
+   may incur charges.
 
-```sh
-pi -e git:github.com/Ayush-Pujari-07/pi-engineering
-```
+Repeat the install and sign-in on each machine. Don't copy your agent
+directory: it can contain credentials, session history and machine-specific
+paths. For one run **instead of installing**, use
+`pi -e git:github.com/Ayush-Pujari-07/pi-engineering`.
 
-## Workflows
+## Workflows inside Pi
 
 - `/plan <goal>` — investigate and recommend a plan without editing.
 - `/review [scope]` — examine changes for actionable defects.
@@ -30,7 +46,11 @@ Pi can select skills as needed. Invoke one explicitly with
 `/skill:systematic-debugging`, `/skill:feature-development`,
 `/skill:code-review`, `/skill:verification` or `/skill:project-onboarding`.
 
-The extension reads the bundled AGENTS.md and adds a separate prompt section
+## How it works
+
+Pi discovers the extension, prompts and skills from [package.json](package.json).
+A shortcut expands into a request to your model. Skills are instructions
+loaded on demand, not background processes. The extension reads the bundled AGENTS.md and adds a separate prompt section
 before each run unless the same text is already present. It never writes to
 your own instructions. Project rules still apply. These preferences guide the
 model; they are not a sandbox or a permission gate.
@@ -60,15 +80,23 @@ Start with the [roadmap and evaluation baseline](docs/ROADMAP.md), then use
 the [maintainer guide](docs/MAINTAINING.md) to choose where to make a change
 and how to test it. These notes are for maintainers, not global instructions.
 
-## Maintenance
+## Troubleshooting and removal
 
-```sh
-pi update --extensions
-pi remove git:github.com/Ayush-Pujari-07/pi-engineering
-```
+- **No /engineering:** check `pi list` in the same terminal/profile.
+  Restart Pi without `--no-extensions`. Check startup warnings and
+  `pi config` for disabled resources or duplicate installations.
+- **Same as primary:** the selected model already matches that role.
+  No second call is needed. See [role diagnostics](docs/CONFIGURATION.md).
+- **Missing shortcut:** check `pi config` and other extensions. A command
+  with the same name takes priority over a prompt template.
 
-These are separate actions: the first updates managed packages, the second
-uninstalls this one. For development, use `pi install /absolute/path/to/checkout`
+In a terminal, **update just this Git install** with
+`pi update git:github.com/Ayush-Pujari-07/pi-engineering` **or uninstall**
+with `pi remove git:github.com/Ayush-Pujari-07/pi-engineering`.
+Then run `/reload` in Pi. Remove any optional `piEngineering` settings
+separately if no longer wanted.
+
+For development, use `pi install /absolute/path/to/checkout`
 instead of the Git install. Use only one installation method per profile.
 Direct Markdown links alone do not load the routing extension. Replace only
 links you own with the local package install; avoid duplicate resources. Make shared edits in the source

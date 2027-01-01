@@ -17,6 +17,12 @@ Use these defaults across projects. Follow applicable repository and directory i
 - Consider failure paths, permissions and data integrity in proportion to risk. For recurring failures, reassess the hypothesis rather than stacking patches.
 - Use relevant skills when helpful; don't run every workflow for every task.
 
+## Cost-aware delegation
+
+- The user's selected model stays in charge. Honor “primary only” or “do it yourself” by skipping delegation. Never change the parent model or its thinking level.
+- When the user has approved this project's source for DeepSeek via Vercel AI Gateway, prefer the Scout skill for broad exploration and Worker for substantial routine edits following a clear pattern. Read the skill first. Run one child at a time. Otherwise work directly.
+- Keep trivial work, new design, sensitive logic and ambiguous decisions in the primary session. Establish a reference when needed. Review actual changes and verify independently before accepting work.
+
 ## Boundaries
 
 - Do not discard, stash or overwrite unrelated work. Require explicit authorization for commits, pushes, deployments and changes to shared systems. Confirm the target and impact before irreversible actions if not already clearly approved.

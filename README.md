@@ -1,12 +1,11 @@
 # Pi Engineering
 
-A personal Pi package with five skills, five commands and engineering defaults.
+A personal Pi package with seven skills, five commands and engineering defaults.
 Tested with Pi 1.12.0. No build or third-party runtime dependencies.
 
 ## Install on another machine
 
-Use a GitHub account with access to this private repository. Git must be able
-to clone it over HTTPS (for GitHub CLI users: `gh auth login` then `gh auth setup-git`).
+With Pi and Git installed, run the following command. No GitHub login is required.
 
 ```sh
 pi install git:github.com/Ayush-Pujari-07/pi-engineering
@@ -35,6 +34,20 @@ The extension reads the bundled AGENTS.md and adds a separate prompt section
 before each run unless the same text is already present. It never writes to
 your own instructions. Project rules still apply. These preferences guide the
 model; they are not a sandbox or a permission gate.
+
+## Scout and Worker
+
+Your selected model stays in charge. After `/reload`, tell Pi:
+“I approve DeepSeek via Vercel AI Gateway for this project's source this session.”
+Pi can then choose either skill when useful. Say **primary only** to skip both.
+
+| Skill | DeepSeek V4.1 Flash thinking | Job |
+| --- | --- | --- |
+| `/skill:scout` | Low | Trace a flow across files, read-only |
+| `/skill:worker` | High | Draft routine changes in a temporary copy |
+
+Both use Pi's own CLI. The primary reviews and verifies the result.
+See [delegation](docs/DELEGATION.md) for examples, limitations and costs.
 
 ## Improving this package
 

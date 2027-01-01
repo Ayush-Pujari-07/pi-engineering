@@ -10,6 +10,13 @@ skills, five prompts and a small injection hook. Tested with Pi 1.12.0.
 See [README](../README.md) for usage. Installation and discovery were checked;
 improvement in real task outcomes has not yet been measured.
 
+### V1.1: native Scout and Worker
+
+[Delegation](DELEGATION.md) uses two Pi skills, not a routing extension.
+Compare similar tasks with and without delegation: measure combined costs,
+latency, citation accuracy and rework after reviewing drafts. High thinking
+may cost more than direct edits. No savings established yet.
+
 ## Next: check whether final edits are verified
 
 After 20–30 new top-level sessions, review an approved local sample. Start

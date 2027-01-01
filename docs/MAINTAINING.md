@@ -3,7 +3,7 @@
 ## Resume in a new session
 
 Open the source checkout (original development machine: `~/.pi/engineering`).
-On another machine, clone the private repository separately from Pi's managed
+On another machine, clone the repository separately from Pi's managed
 install. Start Pi there and ask:
 
 > Read README.md, docs/ROADMAP.md and docs/MAINTAINING.md. Check Git status

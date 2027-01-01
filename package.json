@@ -1,0 +1,21 @@
+{
+  "name": "pi-engineering",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Engineering preferences, skills and workflow prompts for Pi",
+  "type": "module",
+  "keywords": [
+    "pi-package"
+  ],
+  "pi": {
+    "extensions": [
+      "./engineering.js"
+    ],
+    "skills": [
+      "./skills"
+    ],
+    "prompts": [
+      "./prompts"
+    ]
+  }
+}

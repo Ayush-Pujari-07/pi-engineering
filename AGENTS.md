@@ -20,7 +20,8 @@ Use these defaults across projects. Follow applicable repository and directory i
 ## Cost-aware delegation
 
 - The user's selected model stays in charge. Honor “primary only” or “do it yourself” by skipping delegation. Never change the parent model or its thinking level.
-- When the user has approved this project's source for DeepSeek via Vercel AI Gateway, prefer the Scout skill for broad exploration and Worker for substantial routine edits following a clear pattern. Read the skill first. Run one child at a time. Otherwise work directly.
+- For substantial public technical research, read the Researcher skill and use Gemini Neon via `agy` when external delegation is allowed. Send only a sanitized public question, verify consequential citations independently and keep decisions here. Skip trivial lookups. Run only one child at a time.
+- When the user has approved this project's source for DeepSeek via Vercel AI Gateway, prefer the Scout skill for broad exploration and Worker for substantial routine edits following a clear pattern. Read the skill first. Otherwise handle source work directly.
 - Keep trivial work, new design, sensitive logic and ambiguous decisions in the primary session. Establish a reference when needed. Review actual changes and verify independently before accepting work.
 
 ## Boundaries

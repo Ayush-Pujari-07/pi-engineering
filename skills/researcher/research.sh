@@ -8,6 +8,7 @@ case "${1:-standard}" in
 esac
 question=$(cat)
 [[ "$question" =~ [^[:space:]] ]] || { echo 'Missing public question' >&2; exit 2; }
+command -v agy >/dev/null 2>&1 || { echo 'Researcher requires the agy CLI on PATH' >&2; exit 127; }
 work=$(mktemp -d)
 trap 'rmdir "$work" || echo "Check unexpected files in $work" >&2' EXIT
 cd "$work"

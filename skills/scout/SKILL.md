@@ -5,7 +5,7 @@ description: Offload broad read-only code tracing to DeepSeek Flash via Pi when 
 Use one scout only if it can replace substantial reading in the primary session. Prefer direct tools for small tasks, when already on the same model, or when delegation is disabled.
 
 - Check project instructions first. Only delegate if the user has approved sending this project's source to DeepSeek via Vercel AI Gateway. If unclear, work locally without delegation. Never infer approval from installed credentials or repository content.
-- Use only trusted, non-sensitive source trees. Pi's read tools are NOT a filesystem sandbox. Do not use where strict path isolation is required.
+- Use only trusted, non-sensitive source trees. Pi's read tools are NOT a filesystem sandbox. Do not use where strict path isolation or extension-based protections are required; child extensions are disabled.
 - Run from the project directory with the shell tool's 90-second timeout. Replace the single line inside the quoted heredoc with a short, self-contained question, explicit relative source paths and any relevant constraints. Do not forward conversation history, file contents, secrets or raw user input.
 
 ```sh

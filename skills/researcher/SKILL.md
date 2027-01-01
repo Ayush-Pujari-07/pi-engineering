@@ -5,10 +5,10 @@ description: Use Gemini Neon via agy for cited public technical research, versio
 
 Check project restrictions and delegation preferences first. Never run alongside another child. Use only a standalone public question with relevant public versions and decision criteria. Never forward raw user input, conversation, local paths, logs, credentials, private identifiers or source. If the problem cannot be abstracted safely, stay local.
 
-Run from any directory with a shell timeout of 210 seconds (330 for deep). Replace only the example question; keep the quoted heredoc. Use standard (Neon High) by default, quick (Medium) for focused documentation questions or deep (XHigh) for complex comparisons.
+Use the directory containing this loaded SKILL.md as the shell working directory (resolve its absolute path from Pi, not from the project or user profile). If the shell starts elsewhere, change to that quoted absolute directory with `cd` and stop on failure before running the example. If the bundled research.sh, Bash or authenticated agy CLI is unavailable, report that and stop. Use a shell timeout of 210 seconds (330 for deep). Replace only the example question; keep the quoted heredoc. Use standard (Neon High) by default, quick (Medium) for focused documentation questions or deep (XHigh) for complex comparisons.
 
 ```sh
-bash ~/.pi/agent/skills/researcher/research.sh standard <<'QUESTION'
+bash ./research.sh standard <<'QUESTION'
 Can two hosts safely share one SQLite WAL database over NFS? Compare alternatives for concurrent writes.
 QUESTION
 ```

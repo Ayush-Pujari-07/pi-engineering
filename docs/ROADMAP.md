@@ -5,17 +5,27 @@ adding unnecessary context, dependencies or approval steps.
 
 ## Current state
 
-V1 (1.0.0, package commit `51e2ed5`) ships engineering preferences, five
-skills, five prompts and a small injection hook. Tested with Pi 1.12.0.
-See [README](../README.md) for usage. Installation and discovery were checked;
-improvement in real task outcomes has not yet been measured.
+V1.2: eight skills, five prompts and a small injection hook. Researcher
+now resolves its helper from the installed skill directory. See the
+[README](../README.md) for setup and [changelog](../CHANGELOG.md) for history.
+Hold off on additional roles until the next evaluation.
 
-### V1.1: native Scout and Worker
+### Measure delegation before adding more
 
-[Delegation](DELEGATION.md) uses two Pi skills, not a routing extension.
-Compare similar tasks with and without delegation: measure combined costs,
-latency, citation accuracy and rework after reviewing drafts. High thinking
-may cost more than direct edits. No savings established yet.
+During the next 20–30 sessions, count eligible tasks, actual delegation by
+role, fallback reasons and repeated corrections. With user permission,
+compare similar work against primary-only runs using the same starting
+files, primary model and thinking level. Record only sanitized aggregates.
+
+| Measure | Compare per accepted task |
+| --- | --- |
+| Cost | Parent plus child charges, including retries and rework. Record plan quota separately; unavailable prices are unknown, not zero. |
+| Time | Elapsed time through verification and acceptance, including setup and review. |
+| Quality | Scout references checked, Worker fixes needed, Researcher citations verified, and relevant final checks passed. |
+
+Report sample sizes and medians by role. Retain a workflow if it saves time,
+cost or context without reducing quality; simplify it if setup dominates.
+No savings are established yet. See [delegation](DELEGATION.md) for limits.
 
 ## Next: check whether final edits are verified
 

@@ -34,8 +34,10 @@ ways in one profile. Keep maintenance notes here, not in the injected file.
 
 1. Define a failing example and an unaffected case first. For a prompt change,
    try both with the same model and reasoning level before and after.
-2. From the checkout run `node --test` and `git diff --check`. The unit tests
-   cover prompt injection and duplication, not model behavior or discovery.
+2. From the checkout run `node --test` and `git diff --check`. The offline tests
+   cover prompt injection, package resources, CLI arguments and a relocated
+   Researcher using stubs. They do not prove model behavior or Pi discovery.
+   Run them in a POSIX environment with Bash and Node.js.
 3. For packaging or extension changes, smoke-test outside the checkout with
    a fresh agent directory. Starting inside the checkout can mask missing
    injection because Pi also discovers the repository's AGENTS.md.
@@ -63,7 +65,7 @@ missing credentials. Discovery alone does not prove the hook ran.
 ## Share and recover
 
 Commit and push only when authorized. For a release, update the package
-version and document user-visible changes. On a second machine run
+version and add a matching heading in [CHANGELOG.md](../CHANGELOG.md). On a second machine run
 `pi update --extensions` (updates managed packages), reload, and check the
 changed workflow. For a regression, revert the offending commit in the
 source checkout, verify again and share the fix after approval. Don't patch

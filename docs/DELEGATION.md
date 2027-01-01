@@ -7,7 +7,10 @@ the selected model is DeepSeek, though another call may not save money.
 
 ## Examples
 
-After authorizing the project for DeepSeek via Vercel AI Gateway:
+Prefer deterministic tools first. Delegate one bounded task at a time only
+when likely to save more work than setup and review. Skip all delegation on
+“primary only”. For Scout and Worker, obtain user approval for the project's
+source via DeepSeek on Vercel AI Gateway; this is not required to work directly.
 
 - “Trace checkout from cart to pricing.” Scout can gather file and line references.
 - “Implement matching filters for the other three tables using Contacts as
@@ -17,7 +20,23 @@ After authorizing the project for DeepSeek via Vercel AI Gateway:
 - To explicitly request a role, prefix the task with `/skill:scout` or
   `/skill:worker`. A skill request does not override project restrictions.
 
-## What gets sent
+## Researcher: public questions only
+
+When external research is permitted, try `/skill:researcher Compare SQLite
+WAL and rollback journals for concurrent readers`. The primary sends a
+sanitized public question, never source, logs, private names or history.
+It must independently check consequential citations. This role is separate
+from permission to send source to DeepSeek.
+
+The [Researcher skill](../skills/researcher/SKILL.md) invokes its adjacent
+[helper](../skills/researcher/research.sh) using Bash. Install and sign in
+to `agy` with Gemini Neon access first. Quick, standard and deep request
+medium, high and xhigh thinking respectively. The helper starts in an empty
+directory with `--sandbox`; web-only behavior is requested, not guaranteed.
+Account settings and retention apply. Report missing search evidence or
+failed calls rather than silently substituting a different provider.
+
+## Scout and Worker: what gets sent
 
 The [Scout](../skills/scout/SKILL.md) and [Worker](../skills/worker/SKILL.md)
 skills run `pi --print` with provider `vercel-ai-gateway` and model

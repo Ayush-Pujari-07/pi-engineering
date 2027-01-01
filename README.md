@@ -1,7 +1,7 @@
 # Pi Engineering
 
-A personal Pi package with seven skills, five commands and engineering defaults.
-Tested with Pi 1.12.0. No build or third-party runtime dependencies.
+A personal Pi package with eight skills, five commands and engineering defaults.
+Tested with Pi 1.12.0. No build or extra npm dependencies. Delegation is optional.
 
 ## Install on another machine
 
@@ -35,19 +35,26 @@ before each run unless the same text is already present. It never writes to
 your own instructions. Project rules still apply. These preferences guide the
 model; they are not a sandbox or a permission gate.
 
-## Scout and Worker
+## Optional delegation
 
 Your selected model stays in charge. After `/reload`, tell Pi:
 “I approve DeepSeek via Vercel AI Gateway for this project's source this session.”
-Pi can then choose either skill when useful. Say **primary only** to skip both.
+This approval covers Scout and Worker. Researcher is for public questions
+only, where external research is allowed. Say **primary only** to skip all three.
 
-| Skill | DeepSeek V4.1 Flash thinking | Job |
+| Skill | Model and thinking | Job |
 | --- | --- | --- |
-| `/skill:scout` | Low | Trace a flow across files, read-only |
-| `/skill:worker` | High | Draft routine changes in a temporary copy |
+| `/skill:scout` | DeepSeek V4.1 Flash · low | Trace a flow across files, read-only |
+| `/skill:worker` | DeepSeek V4.1 Flash · high | Draft routine changes in a temporary copy |
+| `/skill:researcher` | Gemini Neon · high by default | Research public questions with citations |
 
-Both use Pi's own CLI. The primary reviews and verifies the result.
+Scout and Worker need Pi configured for DeepSeek V4.1 Flash through Vercel AI
+Gateway. Researcher needs Bash and the authenticated Antigravity CLI (`agy`)
+with Gemini Neon access. These services can incur separate charges. The
+selected model stays in charge and verifies results.
 See [delegation](docs/DELEGATION.md) for examples, limitations and costs.
+
+See the [changelog](CHANGELOG.md) for release notes.
 
 ## Improving this package
 

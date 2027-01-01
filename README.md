@@ -36,6 +36,12 @@ before each run unless the same text is already present. It never writes to
 your own instructions. Project rules still apply. These preferences guide the
 model; they are not a sandbox or a permission gate.
 
+## Improving this package
+
+Start with the [roadmap and evaluation baseline](docs/ROADMAP.md), then use
+the [maintainer guide](docs/MAINTAINING.md) to choose where to make a change
+and how to test it. These notes are for maintainers, not global instructions.
+
 ## Maintenance
 
 ```sh
